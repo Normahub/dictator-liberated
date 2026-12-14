@@ -1,0 +1,69 @@
+name: Bug Report
+description: Report a bug, crash, VM provisioning error, or UI issue in Dictator Liberated.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! For security vulnerabilities, please do **not** open a public issue — use GitHub Security Advisories or email `security@normahub.cc`.
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System & Desktop Environment
+      options:
+        - Ubuntu / Debian (.deb, X11)
+        - Ubuntu / Debian (.deb, Wayland)
+        - Arch Linux (X11 / Wayland / Hyprland)
+        - Fedora / RHEL (.rpm)
+        - Windows 11 (x64)
+        - Windows 10 (x64)
+        - Other Linux
+    validations:
+      required: true
+  - type: dropdown
+    id: install_method
+    attributes:
+      label: Installation Method
+      options:
+        - GitHub Release binary (.deb / .rpm / .exe / .msi)
+        - Built from source
+        - Package manager / AUR
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App Version / Build
+      placeholder: "e.g. v1.0.0 / 0.5.3-16"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open Settings -> ...
+        2. Click ...
+        3. Observe error ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Sanitized Diagnostics & Logs
+      description: Paste output from the "Copy sanitized diagnostics" button in Settings (verify no API keys, Telegram phones/messages, IPs, or personal paths remain).
+      render: text
+  - type: checkboxes
+    id: safety_check
+    attributes:
+      label: Pre-submit Privacy Check
+      options:
+        - label: I removed all API keys, Telegram session strings/chats, IPs, and personal paths from logs and screenshots.
+          required: true

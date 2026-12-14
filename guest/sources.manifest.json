@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "arch": "x86_64",
+  "notes": "Clean-room upstream source manifest for Dictator x86_64 guest VM images, Hermes Agent, and offline STT engines. Pin exact SHA-256 checksums and commit hashes when cutting production releases.",
+  "hermes_agent": {
+    "repository_url": "https://github.com/NousResearch/hermes-agent",
+    "installer_url": "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh",
+    "pinned_ref": null,
+    "override_env": "DICTATOR_LIBERATED_HERMES_INSTALLER_URL",
+    "gateway_host": "127.0.0.1",
+    "gateway_port": 8642,
+    "vsock_port": 8642,
+    "chat_completions_path": "/v1/chat/completions",
+    "host_proxy_url": "http://127.0.0.1:8080/v1",
+    "host_proxy_vsock_port": 8080,
+    "api_server_enabled": true,
+    "api_server_key_env": "API_SERVER_KEY"
+  },
+  "golden_images": {
+    "debian_cloud_fallback": {
+      "distro": "debian",
+      "release": "13",
+      "codename": "trixie",
+      "variant": "genericcloud-amd64",
+      "format": "raw",
+      "image_url": "https://cloud.debian.org/images/cloud/trixie/latest/debian-13-genericcloud-amd64.raw",
+      "qcow2_url": "https://cloud.debian.org/images/cloud/trixie/latest/debian-13-genericcloud-amd64.qcow2",
+      "checksums_url": "https://cloud.debian.org/images/cloud/trixie/latest/SHA512SUMS",
+      "checksum_alg": "sha512"
+    },
+    "golden_layers": {
+      "self_hosted_mirror_required": true,
+      "mirror_base_url": null,
+      "override_env": "DICTATOR_LIBERATED_GOLDEN_MIRROR_URL",
+      "local_builder": "guest/golden/build_layers.sh",
+      "layers": [
+        {
+          "layer": "golden-base",
+          "manifest": "guest/golden/golden-base.manifest.json",
+          "archive_name": "golden-base-x86_64.tar.zst",
+          "archive_url": "{mirror_base_url}/golden-base-x86_64.tar.zst",
+          "archive_sha256": null
+        },
+        {
+          "layer": "memory-pack",
+          "manifest": "guest/golden/memory-pack.manifest.json",
+          "archive_name": "memory-pack-x86_64.tar.zst",
+          "archive_url": "{mirror_base_url}/memory-pack-x86_64.tar.zst",
+          "archive_sha256": null
+        },
+        {
+          "layer": "toolbox-pack",
+          "manifest": "guest/golden/toolbox-pack.manifest.json",
+          "archive_name": "toolbox-pack-x86_64.tar.zst",
+          "archive_url": "{mirror_base_url}/toolbox-pack-x86_64.tar.zst",
+          "archive_sha256": null
+        },
+        {
+          "layer": "opencode-pack",
+          "manifest": "guest/golden/opencode-pack.manifest.json",
+          "archive_name": "opencode-pack-x86_64.tar.zst",
+          "archive_url": "{mirror_base_url}/opencode-pack-x86_64.tar.zst",
+          "archive_sha256": null
+        }
+      ]
+    }
+  },
+  "stt_engines": {
+    "whisper": {
+      "vsock_port": 8643,
+      "estimated_mb": 250,
+      "min_ram_mb": 4096,
+      "runtime": "faster-whisper",
+      "pypi_package": "faster-whisper",
+      "pypi_url": "https://pypi.org/project/faster-whisper/",
+      "compute_type": "int8",
+      "default_model": {
+        "id": "Systran/faster-whisper-base",
+        "huggingface_url": "https://huggingface.co/Systran/faster-whisper-base",
+        "files": {
+          "model_bin": "https://huggingface.co/Systran/faster-whisper-base/resolve/main/model.bin",
+          "config_json": "https://huggingface.co/Systran/faster-whisper-base/resolve/main/config.json",
+          "tokenizer_json": "https://huggingface.co/Systran/faster-whisper-base/resolve/main/tokenizer.json",
+          "vocabulary_txt": "https://huggingface.co/Systran/faster-whisper-base/resolve/main/vocabulary.txt"
+        },
+        "sha256": null
+      },
+      "optional_models": [
+        {
+          "id": "Systran/faster-whisper-small",
+          "huggingface_url": "https://huggingface.co/Systran/faster-whisper-small",
+          "files": {
+            "model_bin": "https://huggingface.co/Systran/faster-whisper-small/resolve/main/model.bin",
+            "config_json": "https://huggingface.co/Systran/faster-whisper-small/resolve/main/config.json",
+            "tokenizer_json": "https://huggingface.co/Systran/faster-whisper-small/resolve/main/tokenizer.json",
+            "vocabulary_txt": "https://huggingface.co/Systran/faster-whisper-small/resolve/main/vocabulary.txt"
+          },
+          "sha256": null
+        },
+        {
+          "id": "Systran/faster-whisper-medium",
+          "huggingface_url": "https://huggingface.co/Systran/faster-whisper-medium",
+          "files": {
+            "model_bin": "https://huggingface.co/Systran/faster-whisper-medium/resolve/main/model.bin",
+            "config_json": "https://huggingface.co/Systran/faster-whisper-medium/resolve/main/config.json",
+            "tokenizer_json": "https://huggingface.co/Systran/faster-whisper-medium/resolve/main/tokenizer.json",
+            "vocabulary_txt": "https://huggingface.co/Systran/faster-whisper-medium/resolve/main/vocabulary.txt"
+          },
+          "sha256": null
+        }
+      ]
+    }
+  },
+  "host_runtimes": {
+    "qemu_windows": {
+      "version": "20260811",
+      "mirror_base_url": "https://qemu.weilnetz.de/w64/",
+      "installer_filename": "qemu-w64-setup-20260811.exe",
+      "installer_url": "https://qemu.weilnetz.de/w64/2026/qemu-w64-setup-20260811.exe",
+      "checksum_url": "https://qemu.weilnetz.de/w64/2026/qemu-w64-setup-20260811.sha512",
+      "expected_sha512": "5bcf9eed634e8575a37b74f445af41a2fe4106da512d0c30c368301d4c105037fdfab40a5287367a28a957624cddebbc8c07e16c88ab6634f554cdf3d16bf543",
+      "checksum_alg": "sha512",
+      "silent_install_args": ["/S", "/D={install_dir}"],
+      "bundled_files": [
+        "qemu-system-x86_64.exe",
+        "qemu-img.exe",
+        "share/edk2-x86_64-code.fd"
+      ],
+      "override_env": "DICTATOR_LIBERATED_QEMU_WINDOWS_URL"
+    },
+    "qemu_linux": {
+      "upstream_url": "https://download.qemu.org/",
+      "distro_install_commands": {
+        "pacman": ["pacman", "-S", "--noconfirm", "--needed", "qemu-desktop", "edk2-ovmf"],
+        "apt": ["apt-get", "install", "-y", "qemu-system-x86", "qemu-utils", "ovmf"],
+        "dnf": ["dnf", "install", "-y", "qemu-system-x86-core", "qemu-img", "edk2-ovmf"],
+        "zypper": ["zypper", "--non-interactive", "install", "qemu-x86", "qemu-tools", "qemu-ovmf-x86_64"]
+      },
+      "override_env": "DICTATOR_LIBERATED_QEMU_LINUX_PACKAGES"
+    },
+    "node_lts": {
+      "version": "22.14.0",
+      "mirror_base_url": "https://nodejs.org/dist/v22.14.0/",
+      "checksums_url": "https://nodejs.org/dist/v22.14.0/SHASUMS256.txt",
+      "checksum_alg": "sha256",
+      "windows_archive": "node-v22.14.0-win-x64.zip",
+      "windows_url": "https://nodejs.org/dist/v22.14.0/node-v22.14.0-win-x64.zip",
+      "linux_archive": "node-v22.14.0-linux-x64.tar.gz",
+      "linux_url": "https://nodejs.org/dist/v22.14.0/node-v22.14.0-linux-x64.tar.gz",
+      "override_env": "DICTATOR_LIBERATED_NODE_MIRROR_URL"
+    },
+    "uv": {
+      "version": "0.6.14",
+      "mirror_base_url": "https://github.com/astral-sh/uv/releases/download/0.6.14/",
+      "checksum_alg": "sha256",
+      "windows_archive": "uv-x86_64-pc-windows-msvc.zip",
+      "windows_url": "https://github.com/astral-sh/uv/releases/download/0.6.14/uv-x86_64-pc-windows-msvc.zip",
+      "windows_checksum_url": "https://github.com/astral-sh/uv/releases/download/0.6.14/uv-x86_64-pc-windows-msvc.zip.sha256",
+      "linux_archive": "uv-x86_64-unknown-linux-gnu.tar.gz",
+      "linux_url": "https://github.com/astral-sh/uv/releases/download/0.6.14/uv-x86_64-unknown-linux-gnu.tar.gz",
+      "linux_checksum_url": "https://github.com/astral-sh/uv/releases/download/0.6.14/uv-x86_64-unknown-linux-gnu.tar.gz.sha256",
+      "override_env": "DICTATOR_LIBERATED_UV_MIRROR_URL"
+    },
+    "zstd_windows": {
+      "version": "1.5.7",
+      "mirror_base_url": "https://github.com/facebook/zstd/releases/download/v1.5.7/",
+      "archive_name": "zstd-v1.5.7-win64.zip",
+      "archive_url": "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-v1.5.7-win64.zip",
+      "checksum_url": "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-v1.5.7-win64.zip.sha256",
+      "expected_sha256": "acb4e8111511749dc7a3ebedca9b04190e37a17afeb73f55d4425dbf0b90fad9",
+      "checksum_alg": "sha256",
+      "override_env": "DICTATOR_LIBERATED_ZSTD_WINDOWS_URL"
+    },
+    "vcredist_windows": {
+      "download_url": "https://aka.ms/vs/17/release/vc_redist.x64.exe",
+      "silent_install_args": ["/install", "/quiet", "/norestart"],
+      "override_env": "DICTATOR_LIBERATED_VCREDIST_URL"
+    },
+    "ffmpeg": {
+      "releases_url": "https://github.com/BtbN/FFmpeg-Builds/releases/latest",
+      "override_env": "DICTATOR_LIBERATED_FFMPEG_URL"
+    }
+  }
+}

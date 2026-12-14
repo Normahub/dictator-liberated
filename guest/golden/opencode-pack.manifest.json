@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "layer": "opencode-pack",
+  "arch": "x86_64",
+  "compression": {
+    "container": "ustar-tar",
+    "codec": "zstd",
+    "level": 16,
+    "window_log": 27
+  },
+  "binary": {
+    "name": "opencode",
+    "install_path": "/usr/local/bin/opencode",
+    "permissions": "0755"
+  },
+  "proxy_env": {
+    "OPENAI_BASE_URL": "http://127.0.0.1:8080/v1"
+  }
+}

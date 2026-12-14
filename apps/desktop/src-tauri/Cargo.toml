@@ -1,0 +1,38 @@
+[package]
+name = "dictator-liberated-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+chrono.workspace = true
+dictator-liberated-core.workspace = true
+dictator-liberated-platform-common.workspace = true
+dictator-liberated-telegram.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+zeroize.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+dictator-liberated-platform-windows.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+cairo-rs = "0.22"
+gdk = "0.19"
+gdk-pixbuf = "0.22"
+glib = "0.22"
+gtk = "0.19"
+libc = "0.2"
+libloading = "0.9"
+dictator-liberated-platform-linux.workspace = true
+webkit2gtk = "3.1"
+x11rb = { version = "0.13", features = ["allow-unsafe-code", "randr"] }
+zbus.workspace = true

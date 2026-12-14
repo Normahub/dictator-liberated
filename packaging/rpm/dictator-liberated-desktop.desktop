@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Dictator
+Comment=Voice-first desktop AI assistant with isolated Agent VM
+Exec=dictator-liberated-desktop %u
+Icon=dictator-liberated-desktop
+Terminal=false
+Categories=Utility;
+StartupWMClass=dictator-liberated-desktop
+MimeType=x-scheme-handler/dictator-liberated;

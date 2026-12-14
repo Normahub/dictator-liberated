@@ -1,0 +1,34 @@
+[package]
+name = "dictator-liberated-telegram"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+base64 = "0.22"
+chrono.workspace = true
+flate2 = "1.1"
+getrandom = "0.2"
+grammers-client = { version = "0.7", features = ["proxy"] }
+grammers-session = "0.7"
+grammers-tl-types = "0.7"
+hex = "0.4"
+hmac.workspace = true
+regex = "1.13"
+reqwest.workspace = true
+dictator-liberated-platform-common.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+subtle = "2.6"
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+url = "2.5"
+uuid.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+tempfile = "3"

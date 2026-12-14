@@ -1,0 +1,45 @@
+Dictator Liberated
+Copyright 2026 Norma Contributors (Dictator Liberated)
+
+This product includes software developed independently by individual
+contributors representing the Norma open-source project (https://normahub.cc).
+The project is maintained without a commercial legal entity and is distributed
+strictly on an "AS IS" BASIS under the Apache License, Version 2.0 (see LICENSE,
+especially Sections 7 and 8 regarding Disclaimer of Warranty and Limitation of
+Liability).
+
+================================================================================
+Clean-Room Provenance & Non-Affiliation Notice
+================================================================================
+
+Dictator Liberated is an original, clean-room cross-platform implementation
+for Linux and Windows inspired by the public workflow concept of desktop AI
+dictation and isolated assistant workspaces.
+
+- Zero proprietary code, decompiled binaries, or reverse-engineered assets were
+  used. `docs/UI_FUNCTIONAL_WIREFRAME.html` in the repository records the
+  standalone clean-room functional wireframe prototype.
+- Dictator Liberated is NOT an official Telegram product and is NOT affiliated
+  with, endorsed by, sponsored by, or connected to Telegram FZ-LLC or Telegram
+  Messenger Inc. in any way. "Telegram" and related marks belong to their
+  respective trademark owners and are used purely to describe protocol and API
+  compatibility.
+
+================================================================================
+Third-Party Components & Mere Aggregation (QEMU / OVMF / Guest Runtimes)
+================================================================================
+
+- Virtualization and firmware tools (including QEMU licensed under GPL-2.0-only
+  and OVMF / TianoCore EDK2 licensed under BSD-2-Clause-Patent) are fetched or
+  bundled strictly as independent, separate executables ("mere aggregation" as
+  defined under the GNU General Public License). Dictator Liberated communicates
+  with guest virtual machines and runtimes solely across standard OS process,
+  VSOCK, HTTP proxy, and RFB/VNC boundaries and does not link GPL-2.0 code into
+  any Dictator Liberated Rust or TypeScript binary.
+- Optional runtime components provisioned on demand (Debian cloud images,
+  Hermes Agent, faster-whisper, TinyASR, Silero VAD, Node.js, uv, zstd,
+  FFmpeg, and Microsoft Visual C++ Redistributable on Windows) remain subject
+  to their respective upstream licenses and distributor terms.
+
+For full component attributions, source links, and license summaries, see
+THIRD_PARTY_LICENSES.md in the root of this repository.

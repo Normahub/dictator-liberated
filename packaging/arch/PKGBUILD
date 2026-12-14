@@ -1,0 +1,101 @@
+# Maintainer: NormaHub <support@normahub.com>
+pkgname=dictator-liberated-desktop
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Voice-first desktop AI assistant with isolated Agent VM"
+arch=('x86_64')
+license=('Apache-2.0')
+depends=(
+  'libpulse'
+  'webkit2gtk-4.1'
+  'gtk3'
+  'libayatana-appindicator'
+  'openssl'
+  'qemu-system-x86'
+  'qemu-img'
+  'edk2-ovmf'
+  'xorriso'
+  'zstd'
+  'pipewire'
+  'wl-clipboard'
+  'wtype'
+  'xclip'
+  'xdotool'
+  'xdg-utils'
+  'libnotify'
+  'ca-certificates'
+)
+optdepends=(
+  'gtk-layer-shell: Native Wayland overlay positioning'
+  'gnome-keyring: System secret storage integration'
+  'ffmpeg: Audio and media transcoding support'
+  'zenity: Fallback graphical dialog prompts'
+  'wmctrl: X11 window management helpers'
+)
+makedepends=(
+  'git'
+  'rsync'
+  'nodejs'
+  'corepack'
+  'rustup'
+  'pkgconf'
+  'librsvg'
+  'patchelf'
+)
+options=('!lto' '!debug')
+install=dictator-liberated-desktop.install
+source=()
+sha256sums=()
+
+_dictator_liberated_src_root() {
+  if [[ -n "${DICTATOR_LIBERATED_SRC_DIR:-}" ]]; then
+    printf '%s\n' "${DICTATOR_LIBERATED_SRC_DIR}"
+  else
+    cd "${startdir}/../.." && pwd
+  fi
+}
+
+build() {
+  local src_root
+  src_root="$(_dictator_liberated_src_root)"
+  cd "${src_root}"
+
+  export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-${src_root}/target}"
+
+  local pnpm_install_args=(--frozen-lockfile)
+  if [[ -n "${PNPM_STORE_DIR:-}" ]]; then
+    pnpm_install_args+=(--store-dir "${PNPM_STORE_DIR}")
+  fi
+
+  pnpm install "${pnpm_install_args[@]}"
+  pnpm --filter @dictator-liberated/design-tokens build
+  pnpm --filter @dictator-liberated/i18n build
+  env CARGO_TERM_PROGRESS_WHEN=never pnpm --filter @dictator-liberated/desktop tauri build --no-bundle
+}
+
+package() {
+  local src_root target_dir bin_path icons_dir
+  src_root="$(_dictator_liberated_src_root)"
+  target_dir="${CARGO_TARGET_DIR:-${src_root}/target}"
+  bin_path="${target_dir}/release/dictator-liberated-desktop"
+  icons_dir="${src_root}/apps/desktop/src-tauri/icons"
+
+  install -Dm755 "${bin_path}" "${pkgdir}/usr/bin/dictator-liberated-desktop"
+
+  install -Dm644 "${src_root}/packaging/linux/dictator-liberated-desktop.desktop" "${pkgdir}/usr/share/applications/dictator-liberated-desktop.desktop"
+
+  local icon_name
+  for icon_name in dictator-liberated-desktop.png app.dictator-liberated.desktop.png; do
+    install -Dm644 "${icons_dir}/32x32.png" "${pkgdir}/usr/share/icons/hicolor/32x32/apps/${icon_name}"
+    install -Dm644 "${icons_dir}/128x128.png" "${pkgdir}/usr/share/icons/hicolor/128x128/apps/${icon_name}"
+    install -Dm644 "${icons_dir}/128x128@2x.png" "${pkgdir}/usr/share/icons/hicolor/256x256/apps/${icon_name}"
+    install -Dm644 "${icons_dir}/icon.png" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/${icon_name}"
+  done
+
+  install -Dm644 "${src_root}/packaging/linux/dictator-liberated-vsock.conf" "${pkgdir}/usr/lib/modules-load.d/dictator-liberated-vsock.conf"
+  install -Dm644 "${src_root}/packaging/linux/99-dictator-liberated-vsock.rules" "${pkgdir}/usr/lib/udev/rules.d/99-dictator-liberated-vsock.rules"
+
+  if [[ -f "${src_root}/LICENSE" ]]; then
+    install -Dm644 "${src_root}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  fi
+}

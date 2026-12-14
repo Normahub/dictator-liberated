@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "layer": "golden-base",
+  "arch": "x86_64",
+  "base_os": {
+    "distro": "debian",
+    "release": "13",
+    "codename": "trixie",
+    "variant": "genericcloud-amd64",
+    "checksum_alg": "sha512"
+  },
+  "compression": {
+    "container": "ustar-tar",
+    "codec": "zstd",
+    "level": 16,
+    "window_log": 27
+  },
+  "bounds": {
+    "min_raw_bytes": 1,
+    "max_raw_bytes": 68719476736,
+    "min_archive_bytes": 1,
+    "max_archive_bytes": 17179869184
+  },
+  "apt_packages": [
+    "socat",
+    "curl",
+    "git",
+    "ca-certificates",
+    "libatomic1",
+    "nftables",
+    "xz-utils",
+    "unzip",
+    "python3",
+    "sqlite3",
+    "zstd"
+  ],
+  "runtime_services": [
+    "dictator-liberated-hermes-gateway.service",
+    "dictator-liberated-guardian.service",
+    "dictator-liberated-egress-relay.service"
+  ],
+  "expected_members": [
+    "disk.raw",
+    "inputs.tsv"
+  ]
+}

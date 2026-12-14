@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "layer": "toolbox-pack",
+  "arch": "x86_64",
+  "compression": {
+    "container": "ustar-tar",
+    "codec": "zstd",
+    "level": 16,
+    "window_log": 27
+  },
+  "apt_packages": [
+    "ffmpeg",
+    "imagemagick",
+    "poppler-utils",
+    "tesseract-ocr",
+    "ripgrep",
+    "fd-find",
+    "sqlite3",
+    "jq"
+  ],
+  "node_runtime": {
+    "major": 22,
+    "tools": ["npm", "pnpm"]
+  },
+  "python_packages": [
+    "yt-dlp",
+    "pillow",
+    "pypdf"
+  ]
+}

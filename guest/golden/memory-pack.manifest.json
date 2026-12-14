@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "layer": "memory-pack",
+  "arch": "x86_64",
+  "compression": {
+    "container": "ustar-tar",
+    "codec": "zstd",
+    "level": 16,
+    "window_log": 27
+  },
+  "apt_packages": [
+    "postgresql",
+    "postgresql-17-pgvector",
+    "python3-venv"
+  ],
+  "python_packages": [
+    "hindsight-memory",
+    "onnxruntime",
+    "flashrank",
+    "psycopg[binary]"
+  ],
+  "onnx_models": [
+    "multilingual-e5-small-int8.onnx",
+    "flashrank-ms-marco-MiniLM-L-12-v2.onnx",
+    "tokenizer.json",
+    "config.json",
+    "special_tokens_map.json",
+    "vocab.txt",
+    "flashrank-vocab.txt"
+  ],
+  "service_port": 8888
+}
