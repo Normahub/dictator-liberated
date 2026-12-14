@@ -5,7 +5,7 @@
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · **日本語**
 
 <p>
-  <strong>Linux・Windows 向けのクリーンルーム実装オープンソース デスクトップ AI エージェント（Rust + Tauri v2）：QEMU/KVM・WHPX による隔離 Linux VM、ゼロシークレット ホストプロキシ、チャット内ライブ VNC、100% オフライン Whisper/TinyASR 音声入力、Host MCP、Telegram ブリッジ、BYOM（Ollama / LM Studio / 任意の OpenAI 互換 API）に対応。</strong>
+  <strong>Linux・Windows 向けのクリーンルーム実装オープンソース デスクトップ AI エージェント（Rust + Tauri v2）：QEMU/KVM・WHPX による隔離 Linux VM、ゼロシークレット ホストプロキシ、チャット内ライブ VNC、100% オフライン Whisper 音声入力、Host MCP、Telegram ブリッジ、BYOM（Ollama / LM Studio / 任意の OpenAI 互換 API）に対応。</strong>
   <br>
   <sub>Maintained by <strong>Norma</strong> contributors (<a href="https://normahub.cc">normahub.cc</a>) · Open-Source Clean-Room Implementation (<code>Apache-2.0</code>) · Distributed <strong>AS-IS</strong>.</sub>
 </p>
@@ -113,7 +113,7 @@ Get-FileHash .\Dictator_*_x64-setup.exe -Algorithm SHA256
     </td>
     <td width="33%" valign="top">
       <h4>オフライン音声入力 + Host MCP &amp; Telegram</h4>
-      クラウドへ音声を送らない完全ローカル <strong>Whisper / TinyASR</strong> 音声認識とグローバル音声 HUD を搭載。ホスト側の <strong>MCP クライアント</strong>（<code>Stdio</code> + <code>Streamable HTTP</code> + <code>OAuth 2.1</code>）およびプロンプトインジェクション対策付きの双方向 <strong>Telegram</strong> 連携（BotFather + Grammers MTProto）を備えています。
+      クラウドへ音声を送らない完全ローカル <strong>Whisper</strong> 音声認識とグローバル音声 HUD を搭載。ホスト側の <strong>MCP クライアント</strong>（<code>Stdio</code> + <code>Streamable HTTP</code> + <code>OAuth 2.1</code>）およびプロンプトインジェクション対策付きの双方向 <strong>Telegram</strong> 連携（BotFather + Grammers MTProto）を備えています。
     </td>
   </tr>
 </table>
@@ -129,7 +129,7 @@ Get-FileHash .\Dictator_*_x64-setup.exe -Algorithm SHA256
 | **ホスト実行環境** | **ネイティブ Rust + Tauri v2**（オンデマンド VM） | ネイティブ Swift アプリ | Docker Desktop 常駐必須 |
 | **隔離方式** | **QEMU/KVM または WHPX** + `vsock` + SSRF プロキシ | Apple Virtualization | 共有カーネルコンテナ |
 | **GUI・VNC** | **オプトイン XFCE + チャット内ライブ VNC** | macOS ネイティブ UI | 端末 / ヘッドレス |
-| **音声入力** | **100% オフライン Whisper / TinyASR** | macOS 標準音声入力 | 外部ツール / なし |
+| **音声入力** | **100% オフライン Whisper** | macOS 標準音声入力 | 外部ツール / なし |
 | **Host MCP** | **Stdio + Streamable HTTP + OAuth 2.1（5 プリセット）** | アプリ内蔵ツール | 手動ホストスクリプト |
 | **モデル（BYOM）** | **Ollama / LM Studio、任意 API キー、Norma** | 内蔵プロバイダ設定 | 環境変数設定 |
 
@@ -162,7 +162,7 @@ Dictator Liberated は 3 つの独立したモデル接続方式に対応して�
 ```mermaid
 flowchart TB
   subgraph Host["ホストデスクトップ (Rust + Tauri v2 + React 19)"]
-    STT["オフライン音声認識<br/>Whisper / TinyASR"]
+    STT["オフライン音声認識<br/>Whisper"]
     UI["チャット + ライブ VNC<br/>+ 承認オーバーレイ"]
     Vault["OS シークレットストア<br/>Secret Service / CredMan"]
     TG["Telegram ブリッジ<br/>BotFather + MTProto"]
@@ -203,7 +203,6 @@ flowchart TB
 | `apps/desktop` | React 19 + TypeScript + Vite フロントエンド（チャット、ゼロ依存 RFB 3.8 VNC クライアント、OOBE、設定）および Tauri v2 Rust バックエンド（`apps/desktop/src-tauri`） |
 | `packages/design-tokens` | 共通 UI デザイントークン |
 | `packages/i18n` | 多言語リソースと RTL/複数形ヘルパー（`en`、`ru`、`uk`、`es`、`it`、`fa`） |
-| `tests/resilience` | ワークスペースのレジリエンス・境界テスト |
 | [`docs/UI_FUNCTIONAL_WIREFRAME.html`](../UI_FUNCTIONAL_WIREFRAME.html) | UI 実装の基となった独立クリーンルーム HTML ワイヤーフレーム |
 
 </details>
@@ -309,7 +308,7 @@ pnpm --filter @dictator-liberated/desktop build
 <details>
 <summary><strong>クラウド API なしで 100% オフライン実行できますか？</strong></summary>
 
-はい。ローカルの **Ollama** または **LM Studio** と、VM 内のローカル **Whisper / TinyASR** 音声認識を組み合わせることで、プロンプト・ファイル・音声データのすべてをお使いのマシン内だけで完結できます。
+はい。ローカルの **Ollama** または **LM Studio** と、VM 内のローカル **Whisper** 音声認識を組み合わせることで、プロンプト・ファイル・音声データのすべてをお使いのマシン内だけで完結できます。
 
 </details>
 
@@ -349,7 +348,7 @@ QEMU/KVM（Windows では WHPX）はホストとカーネルを共有するコ�
 
 ## セキュリティとプライバシー
 
-- **ゼロテレメトリ：** 使用状況の分析データやバックグラウンドのクラッシュテレメトリを送信しません。音声入力はローカル（`Whisper` / `TinyASR`）で処理され、キーは OS の資格情報ストアに留まります（詳細は [`PRIVACY.md`](../../PRIVACY.md) を参照）。
+- **ゼロテレメトリ：** 使用状況の分析データやバックグラウンドのクラッシュテレメトリを送信しません。音声入力はローカル（`Whisper`）で処理され、キーは OS の資格情報ストアに留まります（詳細は [`PRIVACY.md`](../../PRIVACY.md) を参照）。
 - **脆弱性報告：** セキュリティ上の問題は公開 GitHub Issue に**投稿せず**、[GitHub Security Advisories](https://github.com/Normahub/dictator-liberated/security/advisories) または **`security@normahub.cc`** へご連絡ください（詳細は [`SECURITY.md`](../../.github/SECURITY.md) を参照）。
 
 ---

@@ -5,7 +5,7 @@
 [English](../../README.md) · **简体中文** · [Русский](README.ru.md) · [日本語](README.ja.md)
 
 <p>
-  <strong>面向 Linux 与 Windows 的开源净室（Clean-Room）桌面 AI Agent，基于 Rust 与 Tauri v2 构建：硬件隔离的 QEMU/KVM &amp; WHPX Linux 虚拟机、零密钥宿主机代理、聊天窗口内实时 VNC、100% 离线 Whisper/TinyASR 语音听写、Host MCP 客户端、Telegram 双向控制以及 BYOM（支持 Ollama、LM Studio 及任意 OpenAI 兼容接口）。</strong>
+  <strong>面向 Linux 与 Windows 的开源净室（Clean-Room）桌面 AI Agent，基于 Rust 与 Tauri v2 构建：硬件隔离的 QEMU/KVM &amp; WHPX Linux 虚拟机、零密钥宿主机代理、聊天窗口内实时 VNC、100% 离线 Whisper 语音听写、Host MCP 客户端、Telegram 双向控制以及 BYOM（支持 Ollama、LM Studio 及任意 OpenAI 兼容接口）。</strong>
   <br>
   <sub>由 <strong>Norma</strong> 社区开发者维护（<a href="https://normahub.cc">normahub.cc</a>）· 开源净室实现（<code>Apache-2.0</code>）· 按 <strong>「现状」（AS-IS）</strong> 分发。</sub>
 </p>
@@ -113,7 +113,7 @@ Get-FileHash .\Dictator_*_x64-setup.exe -Algorithm SHA256
     </td>
     <td width="33%" valign="top">
       <h4>离线语音听写 + Host MCP 与 Telegram</h4>
-      内置纯本地 <strong>Whisper / TinyASR</strong> 语音识别与全局悬浮 HUD，音频绝不上传云端。宿主机原生集成 <strong>MCP 客户端</strong>（<code>Stdio</code> + <code>Streamable HTTP</code> + <code>OAuth 2.1</code>）与双向 <strong>Telegram</strong> 控制（BotFather + Grammers MTProto），附带外部输入提示词注入隔离。
+      内置纯本地 <strong>Whisper</strong> 语音识别与全局悬浮 HUD，音频绝不上传云端。宿主机原生集成 <strong>MCP 客户端</strong>（<code>Stdio</code> + <code>Streamable HTTP</code> + <code>OAuth 2.1</code>）与双向 <strong>Telegram</strong> 控制（BotFather + Grammers MTProto），附带外部输入提示词注入隔离。
     </td>
   </tr>
 </table>
@@ -129,7 +129,7 @@ Get-FileHash .\Dictator_*_x64-setup.exe -Algorithm SHA256
 | **宿主机运行时** | **原生 Rust + Tauri v2**（按需启动虚拟机） | 原生 Swift 应用 | 需常驻 Docker Desktop |
 | **沙箱隔离** | **QEMU/KVM 或 WHPX** + `vsock` + SSRF 代理 | Apple Virtualization | 共享内核容器 |
 | **图形与 VNC** | **按需 XFCE + 聊天内实时 VNC 分栏** | macOS 原生界面 | 终端 / 无头容器 |
-| **语音听写** | **100% 离线 Whisper / TinyASR** | macOS 内置听写 | 外接方案 / 无 |
+| **语音听写** | **100% 离线 Whisper** | macOS 内置听写 | 外接方案 / 无 |
 | **Host MCP** | **Stdio + Streamable HTTP + OAuth 2.1（5 个预设）** | 原生应用工具 | 宿主机手动脚本 |
 | **模型接入** | **BYOM：Ollama / LM Studio、自有密钥、Norma** | 内置模型配置 | 环境变量配置 |
 
@@ -162,7 +162,7 @@ Dictator 原生支持三条互不绑定的模型接入路径：
 ```mermaid
 flowchart TB
   subgraph Host["宿主机桌面端 (Rust + Tauri v2 + React 19)"]
-    STT["本地离线语音<br/>Whisper / TinyASR"]
+    STT["本地离线语音<br/>Whisper"]
     UI["AI 对话 + 实时 VNC<br/>+ 确认弹窗"]
     Vault["系统凭据库<br/>Secret Service / CredMan"]
     TG["Telegram 桥接<br/>BotFather + MTProto"]
@@ -203,7 +203,6 @@ flowchart TB
 | `apps/desktop` | React 19 + TypeScript + Vite 前端（对话界面、零依赖 RFB 3.8 VNC 客户端、OOBE、设置）及 Tauri v2 Rust 后端（`apps/desktop/src-tauri`） |
 | `packages/design-tokens` | 共享 UI 设计变量 |
 | `packages/i18n` | 多语言词条与 RTL/复数规则助手（`en`、`ru`、`uk`、`es`、`it`、`fa`） |
-| `tests/resilience` | 弹性与安全边界集成测试 |
 | [`docs/UI_FUNCTIONAL_WIREFRAME.html`](../UI_FUNCTIONAL_WIREFRAME.html) | 独立 HTML 功能线框原型（净室设计来源记录） |
 
 </details>
@@ -309,7 +308,7 @@ pnpm --filter @dictator-liberated/desktop build
 <details>
 <summary><strong>能否完全离线运行，不连接任何云端 API？</strong></summary>
 
-可以。将模型接入切换为本地 **Ollama** 或 **LM Studio**，并配合内置 Debian 虚拟机中的离线 **Whisper / TinyASR** 语音识别引擎，所有提示词、文件操作与语音音频均完全保留在本地设备。
+可以。将模型接入切换为本地 **Ollama** 或 **LM Studio**，并配合内置 Debian 虚拟机中的离线 **Whisper** 语音识别引擎，所有提示词、文件操作与语音音频均完全保留在本地设备。
 
 </details>
 
@@ -349,7 +348,7 @@ QEMU/KVM（Windows 下为 WHPX）在硬件虚拟化与独立 Linux 内核边界�
 
 ## 安全与隐私
 
-- **零遥测：** Dictator Liberated 不收集使用分析或后台崩溃遥测；麦克风音频全部本地识别（`Whisper` / `TinyASR`），密钥仅留存在宿主机系统凭据库中（详见 [`PRIVACY.md`](../../PRIVACY.md)）。
+- **零遥测：** Dictator Liberated 不收集使用分析或后台崩溃遥测；麦克风音频全部本地识别（`Whisper`），密钥仅留存在宿主机系统凭据库中（详见 [`PRIVACY.md`](../../PRIVACY.md)）。
 - **漏洞披露：** 请**勿**在公开 GitHub Issues 中披露安全漏洞 — 请通过 [GitHub Security Advisories](https://github.com/Normahub/dictator-liberated/security/advisories) 或发送邮件至 **`security@normahub.cc`** 报告（详见 [`SECURITY.md`](../../.github/SECURITY.md)）。
 
 ---

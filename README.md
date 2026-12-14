@@ -5,7 +5,7 @@
 **English** · [简体中文](docs/i18n/README.zh-CN.md) · [Русский](docs/i18n/README.ru.md) · [日本語](docs/i18n/README.ja.md)
 
 <p>
-  <strong>Open-source clean-room alternative to Telegram Dictator for Linux &amp; Windows, built with Rust and Tauri v2: isolated QEMU/KVM &amp; WHPX Linux VM, zero-secret host proxy, live in-chat VNC, 100% offline Whisper/TinyASR speech-to-text, Host MCP, Telegram bridge, and BYOM (Ollama, LM Studio, or any OpenAI-compatible API).</strong>
+  <strong>Open-source clean-room alternative to Telegram Dictator for Linux &amp; Windows, built with Rust and Tauri v2: isolated QEMU/KVM &amp; WHPX Linux VM, zero-secret host proxy, live in-chat VNC, 100% offline Whisper speech-to-text, Host MCP, Telegram bridge, and BYOM (Ollama, LM Studio, or any OpenAI-compatible API).</strong>
   <br>
   <sub>Created by <strong>Norma</strong> (<a href="https://normahub.cc">normahub.cc</a>) · Open-Source Clean-Room Implementation (<code>Apache-2.0</code>) · Distributed <strong>AS-IS</strong>.</sub>
 </p>
@@ -113,7 +113,7 @@ Get-FileHash .\Dictator_*_x64-setup.exe -Algorithm SHA256
     </td>
     <td width="33%" valign="top">
       <h4>Offline Dictation + Host MCP &amp; Telegram</h4>
-      Strictly local <strong>Whisper / TinyASR</strong> speech-to-text with global push-to-talk HUD and zero cloud audio uploads. Includes a host-side <strong>MCP client</strong> (<code>Stdio</code> + <code>Streamable HTTP</code> + <code>OAuth 2.1</code>) and bidirectional <strong>Telegram</strong> control (BotFather + Grammers MTProto) with prompt-injection fencing.
+      Strictly local <strong>Whisper</strong> speech-to-text with global push-to-talk HUD and zero cloud audio uploads. Includes a host-side <strong>MCP client</strong> (<code>Stdio</code> + <code>Streamable HTTP</code> + <code>OAuth 2.1</code>) and bidirectional <strong>Telegram</strong> control (BotFather + Grammers MTProto) with prompt-injection fencing.
     </td>
   </tr>
 </table>
@@ -129,7 +129,7 @@ Get-FileHash .\Dictator_*_x64-setup.exe -Algorithm SHA256
 | **Host Runtime** | **Native Rust + Tauri v2** (on-demand VM) | Native Swift app | Docker Desktop daemon |
 | **Isolation** | **QEMU/KVM or WHPX** + `vsock` + SSRF proxy | Apple Virtualization | Shared-kernel container |
 | **Live GUI / VNC** | **Opt-in XFCE + in-chat RFB/VNC pane** | Native macOS UI | Headless / terminal |
-| **Voice Input** | **100% offline Whisper / TinyASR** | macOS dictation | External / none |
+| **Voice Input** | **100% offline Whisper** | macOS dictation | External / none |
 | **Host MCP** | **Stdio + Streamable HTTP + OAuth 2.1 (5 presets)** | Built-in app tools | Manual host scripts |
 | **Models (BYOM)** | **Ollama / LM Studio, any API key, Norma** | Built-in providers | Env configuration |
 
@@ -162,7 +162,7 @@ The host runtime (`crates/core/src/mcp_client.rs` and `mcp_oauth.rs`) connects u
 ```mermaid
 flowchart TB
   subgraph Host["Host Desktop App (Rust + Tauri v2 + React 19)"]
-    STT["Offline STT<br/>Whisper / TinyASR"]
+    STT["Offline STT<br/>Whisper"]
     UI["Chat UI + Live VNC<br/>+ Approval Overlay"]
     Vault["OS Secret Vault<br/>Secret Service / CredMan"]
     TG["Telegram Bridge<br/>BotFather + MTProto"]
@@ -203,7 +203,6 @@ flowchart TB
 | `apps/desktop` | React 19 + TypeScript + Vite frontend (Chat, zero-dep RFB 3.8 VNC client, OOBE, Settings) and Tauri v2 Rust backend (`apps/desktop/src-tauri`) |
 | `packages/design-tokens` | Shared UI design tokens |
 | `packages/i18n` | Localization catalog and RTL/plural helpers (`en`, `ru`, `uk`, `es`, `it`, `fa`) |
-| `tests/resilience` | Workspace resilience tests |
 | [`docs/UI_FUNCTIONAL_WIREFRAME.html`](docs/UI_FUNCTIONAL_WIREFRAME.html) | Clean-room standalone HTML functional wireframe prototype |
 
 </details>
@@ -309,7 +308,7 @@ The upstream `TelegramMessenger/Dictator` repository targets macOS 14+ on Apple 
 <details>
 <summary><strong>Can Dictator Liberated run 100% offline without cloud APIs?</strong></summary>
 
-Yes. Pair local **Ollama** or **LM Studio** endpoints with the built-in offline **Whisper / TinyASR** speech-to-text engine inside the local Debian VM. Prompts, files, and microphone audio remain entirely on your machine.
+Yes. Pair local **Ollama** or **LM Studio** endpoints with the built-in offline **Whisper** speech-to-text engine inside the local Debian VM. Prompts, files, and microphone audio remain entirely on your machine.
 
 </details>
 
@@ -349,7 +348,7 @@ No. Dictator Liberated is an independent clean-room open-source project (`Apache
 
 ## Security &amp; Privacy
 
-- **Zero telemetry:** Dictator Liberated collects no analytics or crash telemetry; microphone audio stays offline (`Whisper` / `TinyASR`), and keys remain in your OS Secret Vault (see [`PRIVACY.md`](PRIVACY.md)).
+- **Zero telemetry:** Dictator Liberated collects no analytics or crash telemetry; microphone audio stays offline (`Whisper`), and keys remain in your OS Secret Vault (see [`PRIVACY.md`](PRIVACY.md)).
 - **Vulnerability reporting:** do **not** open public GitHub issues for security vulnerabilities — use [GitHub Security Advisories](https://github.com/Normahub/dictator-liberated/security/advisories) or email **`security@normahub.cc`** (see [`SECURITY.md`](.github/SECURITY.md)).
 
 ---

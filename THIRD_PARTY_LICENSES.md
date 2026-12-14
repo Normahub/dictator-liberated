@@ -18,7 +18,6 @@ During packaging, runtime provisioning, or compilation, Dictator Liberated inter
 | **Debian 13 (Trixie) Cloud Image** | Isolated Linux guest OS base image (checksum-verified `SHA512SUMS`) | `DFSG / Debian Free Software` | [cloud.debian.org](https://cloud.debian.org/images/cloud/trixie/latest/) |
 | **NousResearch Hermes Agent** | In-VM agent runtime reachable over `VSOCK 8642` | Upstream OSS license (check upstream repo) | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) |
 | **Systran `faster-whisper`** | Optional offline CTranslate2 Whisper speech-to-text engine inside VM | `MIT` | [Systran/faster-whisper](https://github.com/Systran/faster-whisper) |
-| **`dkaraush/tinyasr`** | Lightweight offline CPU speech-to-text engine inside VM (`VSOCK 8644`) | Upstream OSS license (check upstream repo) | [dkaraush/tinyasr](https://github.com/dkaraush/tinyasr) |
 | **`snakers4/silero-vad`** (`silero_vad.onnx`) | Local voice activity detection weights | `MIT` | [snakers4/silero-vad](https://github.com/snakers4/silero-vad) |
 | **Node.js 22 LTS** (`v22.14.0`) | Guest runtime dependency (`SHASUMS256.txt` verified) | `MIT` | [nodejs.org](https://nodejs.org/dist/v22.14.0/) |
 | **`astral-sh/uv`** (`v0.6.14`) | Fast Python package manager inside VM | `Apache-2.0` / `MIT` | [astral-sh/uv](https://github.com/astral-sh/uv) |

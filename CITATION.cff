@@ -7,7 +7,7 @@ authors:
 abstract: >-
   Open-source clean-room Rust/Tauri v2 desktop AI agent for Linux and Windows
   featuring an isolated QEMU/KVM and WHPX Linux VM, zero-secret host proxy,
-  live in-chat VNC, offline Whisper/TinyASR speech-to-text, Host MCP client,
+  live in-chat VNC, offline Whisper speech-to-text, Host MCP client,
   Telegram bridge, and bring-your-own-model (BYOM) support.
 repository-code: "https://github.com/Normahub/dictator-liberated"
 url: "https://normahub.cc/dictator"

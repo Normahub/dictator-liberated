@@ -346,7 +346,7 @@ export function ModelProviderScreen({ debugStates }: ModelProviderScreenProps = 
   const normahubDesc = tFallback(
     tr,
     'model.provider.normahubDesc',
-    'normahub.cc — Sign in with OAuth or API key (OpenAI & Claude)',
+    'normahub.cc — Sign in with OAuth or API key (OpenAI-compatible models)',
   );
   const normahubBadge = tFallback(tr, 'model.provider.normahubBadge', 'Discounts');
   const apiKeyVaultDesc = tFallback(

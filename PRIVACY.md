@@ -4,7 +4,7 @@
 - **Maintainer status:** Distributed free of charge **AS-IS** (`Apache-2.0`) by independent contributors representing the **Norma** project ([`https://normahub.cc`](https://normahub.cc)), without a commercial legal entity.
 - **Privacy & Security contact:** [`security@normahub.cc`](mailto:security@normahub.cc) · **Norma Account / 152-ФЗ requests:** [`manager@normahub.cc`](mailto:manager@normahub.cc)
 
-> **Кратко по-русски:** Dictator Liberated не содержит рекламных трекеров и фоновой телеметрии. Микрофон (Whisper/TinyASR), ВМ, история чатов и секреты в OS Vault работают локально на вашем ПК. При входе через опциональный шлюз **Norma** (`normahub.cc`) действуют [`/legal/dictator`](https://normahub.cc/legal/dictator), [`/terms`](https://normahub.cc/terms), [`/privacy`](https://normahub.cc/privacy) и [`/152-fz`](https://normahub.cc/152-fz). При использовании локальных моделей (`Ollama`/`LM Studio`) или собственных ключей (BYOK / Telegram MTProto / MCP) данные уходят напрямую выбранному вами сервису без участия серверов Norma.
+> **Кратко по-русски:** Dictator Liberated не содержит рекламных трекеров и фоновой телеметрии. Микрофон (Whisper), ВМ, история чатов и секреты в OS Vault работают локально на вашем ПК. При входе через опциональный шлюз **Norma** (`normahub.cc`) действуют [`/legal/dictator`](https://normahub.cc/legal/dictator), [`/terms`](https://normahub.cc/terms), [`/privacy`](https://normahub.cc/privacy) и [`/152-fz`](https://normahub.cc/152-fz). При использовании локальных моделей (`Ollama`/`LM Studio`) или собственных ключей (BYOK / Telegram MTProto / MCP) данные уходят напрямую выбранному вами сервису без участия серверов Norma.
 
 ---
 
@@ -14,7 +14,7 @@ Dictator Liberated cleanly separates local desktop processing from optional netw
 
 ### Contour 1 — 100% Local Desktop App & Isolated VM
 - **Zero hidden analytics or crash telemetry:** the desktop binary sends no usage analytics, ad pixels, behavioral telemetry, or automatic crash reports.
-- **Voice dictation (`crates/core/src/dictation/*`):** microphone capture starts only on your explicit hotkey or button press (`release_mic_when_idle = true` by default). Raw audio stays on your machine and is transcribed locally inside the VM via **Whisper** (`faster-whisper`) or **TinyASR** (unless you explicitly switch to your OS built-in dictation engine, which is governed by your OS vendor's policy). Transcribed text leaves the machine only if you explicitly send it to a cloud LLM or enable cloud `ai_cleanup`.
+- **Voice dictation (`crates/core/src/dictation/*`):** microphone capture starts only on your explicit hotkey or button press (`release_mic_when_idle = true` by default). Raw audio stays on your machine and is transcribed locally inside the VM via **Whisper** (`faster-whisper`) (unless you explicitly switch to your OS built-in dictation engine, which is governed by your OS vendor's policy). Transcribed text leaves the machine only if you explicitly send it to a cloud LLM or enable cloud `ai_cleanup`.
 - **OS-Vaulted credentials (`vault_*`, Zero-Secret Guest VM):** API keys, OAuth tokens, and personal Telegram `MTProto` `auth_key_hex` sessions are encrypted strictly inside your OS credential store (**freedesktop Secret Service** on Linux, **DPAPI + Windows Credential Manager** on Windows) and are never written to the guest VM disk.
 - **Local memory & opt-in usage logs (`memory.rs`, `usage_log.rs`):** persistent memory stays on your disk (with a built-in `>= 12`-digit filter to block accidental card/document numbers). Local usage counters are **opt-in (`enabled = false` by default)**, retain data for up to 30 days on your disk only, and clear immediately when disabled.
 - **Manual sanitized diagnostics (`diagnostics.rs`):** local logs (up to 14 days) stay on your disk. When you explicitly export a diagnostics bundle, `SecretScrubber` strips API keys, chats, prompts, IP addresses, and home usernames; diagnostics are never uploaded automatically.
@@ -31,7 +31,7 @@ If you voluntarily sign in via **Norma OAuth (`RFC 7636 PKCE`, `client_id = dict
 - **Local models (`Ollama`, `LM Studio`):** traffic stays strictly on localhost / your LAN.
 - **Direct BYOK providers (`OpenAI`, `DeepSeek`, `Gemini`, `xAI`, `OpenRouter`, custom OpenAI-compatible URLs):** prompts flow from `HostHttpProxy` directly to the endpoint you configured under that provider's terms; Norma servers never inspect or proxy BYOK traffic.
 - **Telegram Bridge (`BotFather` + optional `Grammers MTProto`):** sessions stay strictly in your OS Vault, secret chats (`secret_chat_ids`) and Telegram verification code chat `777000` are hard-blocked. Connections go directly to Telegram servers from your IP/device.
-- **Optional Integrations (`Google Gmail/Calendar OAuth`, `Bland AI` outbound telephony *(temporarily disabled in release `v1.0.0` pending testing)*, `Host MCP` servers):** enabled solely on explicit user action; governed by the respective third-party provider's privacy terms and your local permissions.
+- **Optional Integrations (`Google Gmail/Calendar OAuth`, `Host MCP` servers):** enabled solely on explicit user action; governed by the respective third-party provider's privacy terms and your local permissions.
 
 ---
 
@@ -46,7 +46,6 @@ By default (every **6 hours**, configurable/disableable), the desktop updater ch
 Because Dictator Liberated executes commands and connects to external accounts on your behalf:
 - **Host folder sharing & `AlwaysApprove`:** granting `Read-Write` access to host folders, enabling persistent `AlwaysApprove` rules, or exposing host scripts grants real execution capability — review security boundaries carefully and maintain backups before enabling write permissions.
 - **Telegram `MTProto`:** connecting a personal account, configuring auto-replies, or automating actions occurs voluntarily from your own IP and remains subject to **Telegram Terms of Service** (you bear sole responsibility for rate limits/`FloodWait` or account restrictions).
-- **Optional outbound telephony (`Bland AI`, `telephony.rs`):** **temporarily disabled in release `v1.0.0` pending testing.** Whenever enabled in future releases or custom source builds (`BYOK`-only; developers are not a telecom carrier), initiating voice calls requires sole user compliance with all telecommunications, anti-spam/robocall laws (including RF 126-FZ Art. 44.1, RF 38-FZ Art. 18(1), US TCPA/FCC), AI disclosure, lawful call-recording consent (including RF Criminal Code Art. 138 and RF Civil Code Art. 152.2), and emergency-number bans.
 - **AI-generated output (`AS-IS`):** verify critical code, commands, and factual statements before acting on agent responses.
 
 ---

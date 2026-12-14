@@ -426,7 +426,7 @@ export const RU_CATALOG: LocaleCatalog = {
   'model.accounts.showDisconnected': 'Показать неподключённых провайдеров',
   'model.provider.normahub': 'Norma',
   'model.provider.normahubBadge': 'Скидки',
-  'model.provider.normahubDesc': 'normahub.cc — Вход через OAuth или API-ключ (OpenAI и Claude)',
+  'model.provider.normahubDesc': 'normahub.cc — Вход через OAuth или API-ключ (OpenAI-совместимые модели)',
   'model.provider.normahubOAuthTitle': 'Вход через Norma',
   'model.provider.openrouter': 'OpenRouter (по умолчанию)',
   'model.provider.cloudGroup': 'Anthropic / OpenAI / xAI / Ollama Cloud',

@@ -5,7 +5,7 @@
 [English](../../README.md) · [简体中文](README.zh-CN.md) · **Русский** · [日本語](README.ja.md)
 
 <p>
-  <strong>Открытая clean-room альтернатива Telegram Dictator для Linux и Windows на Rust и Tauri v2: изолированная Linux-ВМ (QEMU/KVM и WHPX), zero-secret хост-прокси, живой VNC-экран прямо в чате, 100% офлайновая диктовка (Whisper/TinyASR), Host MCP, мост Telegram и честный BYOM (Ollama, LM Studio или любой OpenAI-совместимый API).</strong>
+  <strong>Открытая clean-room альтернатива Telegram Dictator для Linux и Windows на Rust и Tauri v2: изолированная Linux-ВМ (QEMU/KVM и WHPX), zero-secret хост-прокси, живой VNC-экран прямо в чате, 100% офлайновая диктовка (Whisper), Host MCP, мост Telegram и честный BYOM (Ollama, LM Studio или любой OpenAI-совместимый API).</strong>
   <br>
   <sub>Проект <strong>Norma</strong> (<a href="https://normahub.cc">normahub.cc</a>) · Открытая clean-room реализация (<code>Apache-2.0</code>) · Распространяется строго <strong>«КАК ЕСТЬ» (AS-IS)</strong>.</sub>
 </p>
@@ -113,7 +113,7 @@ Get-FileHash .\Dictator_*_x64-setup.exe -Algorithm SHA256
     </td>
     <td width="33%" valign="top">
       <h4>Офлайн-диктовка + Host MCP и Telegram</h4>
-      100% локальное распознавание речи <strong>Whisper / TinyASR</strong> без отправки аудио в облако и глобальный голосовой HUD. На хосте встроен клиент <strong>Host MCP</strong> (<code>Stdio</code> + <code>Streamable HTTP</code> + <code>OAuth 2.1</code>) и двусторонний мост <strong>Telegram</strong> (BotFather + Grammers MTProto) с защитой от prompt-injection.
+      100% локальное распознавание речи <strong>Whisper</strong> без отправки аудио в облако и глобальный голосовой HUD. На хосте встроен клиент <strong>Host MCP</strong> (<code>Stdio</code> + <code>Streamable HTTP</code> + <code>OAuth 2.1</code>) и двусторонний мост <strong>Telegram</strong> (BotFather + Grammers MTProto) с защитой от prompt-injection.
     </td>
   </tr>
 </table>
@@ -129,7 +129,7 @@ Get-FileHash .\Dictator_*_x64-setup.exe -Algorithm SHA256
 | **Рантайм хоста** | **Нативный Rust + Tauri v2** (ВМ по запросу) | Нативное Swift-приложение | Фоновый Docker Desktop |
 | **Изоляция** | **QEMU/KVM или WHPX** + `vsock` + SSRF-прокси | Apple Virtualization | Контейнер (общее ядро) |
 | **Живой GUI / VNC** | **Опциональный XFCE + VNC-панель в чате** | Нативный интерфейс macOS | Терминал / без GUI |
-| **Голосовой ввод** | **100% офлайн Whisper / TinyASR** | Диктовка macOS | Внешний / нет |
+| **Голосовой ввод** | **100% офлайн Whisper** | Диктовка macOS | Внешний / нет |
 | **Host MCP** | **Stdio + Streamable HTTP + OAuth 2.1 (5 пресетов)** | Встроенные инструменты | Ручные скрипты |
 | **Модели (BYOM)** | **Ollama / LM Studio, свой API-ключ, Norma** | Встроенные провайдеры | Через переменные env |
 
@@ -162,7 +162,7 @@ Dictator одинаково работает в трёх сценариях:
 ```mermaid
 flowchart TB
   subgraph Host["Хостовое приложение (Rust + Tauri v2 + React 19)"]
-    STT["Офлайн-STT<br/>Whisper / TinyASR"]
+    STT["Офлайн-STT<br/>Whisper"]
     UI["Чат + Live VNC<br/>+ Окно подтверждений"]
     Vault["Хранилище секретов ОС<br/>Secret Service / CredMan"]
     TG["Мост Telegram<br/>BotFather + MTProto"]
@@ -203,7 +203,6 @@ flowchart TB
 | `apps/desktop` | Фронтенд React 19 + TypeScript + Vite (чат, RFB 3.8 VNC-клиент, OOBE, настройки) и Tauri v2 бэкенд (`apps/desktop/src-tauri`) |
 | `packages/design-tokens` | Общие дизайн-токены интерфейса |
 | `packages/i18n` | Каталог локализаций, плюрализация и RTL-утилиты (`en`, `ru`, `uk`, `es`, `it`, `fa`) |
-| `tests/resilience` | Тесты устойчивости воркспейса |
 | [`docs/UI_FUNCTIONAL_WIREFRAME.html`](../UI_FUNCTIONAL_WIREFRAME.html) | Автономный HTML-вайрфрейм (открытый артефакт clean-room проектирования) |
 
 </details>
@@ -309,7 +308,7 @@ pnpm --filter @dictator-liberated/desktop build
 <details>
 <summary><strong>Можно ли работать 100% офлайн без облачных API?</strong></summary>
 
-Да. Подключите локальные серверы **Ollama** или **LM Studio** в связке со встроенным офлайн-движком распознавания речи **Whisper / TinyASR** внутри ВМ: промпты, файлы и аудиопоток с микрофона не покидают ваш компьютер.
+Да. Подключите локальные серверы **Ollama** или **LM Studio** в связке со встроенным офлайн-движком распознавания речи **Whisper** внутри ВМ: промпты, файлы и аудиопоток с микрофона не покидают ваш компьютер.
 
 </details>
 
@@ -349,7 +348,7 @@ QEMU/KVM (`WHPX` на Windows) изолирует выполнение кома�
 
 ## Безопасность и приватность
 
-- **Ноль телеметрии:** Dictator Liberated не собирает аналитику и не отправляет отчёты об ошибках в фоне; голос обрабатывается локально (`Whisper` / `TinyASR`), а ключи хранятся только в системном хранилище ОС (см. [`PRIVACY.md`](../../PRIVACY.md)).
+- **Ноль телеметрии:** Dictator Liberated не собирает аналитику и не отправляет отчёты об ошибках в фоне; голос обрабатывается локально (`Whisper`), а ключи хранятся только в системном хранилище ОС (см. [`PRIVACY.md`](../../PRIVACY.md)).
 - **Сообщения об уязвимостях:** **не публикуйте** уязвимости в открытых GitHub Issues — используйте [GitHub Security Advisories](https://github.com/Normahub/dictator-liberated/security/advisories) или пишите на **`security@normahub.cc`** (см. [`SECURITY.md`](../../.github/SECURITY.md)).
 
 ---

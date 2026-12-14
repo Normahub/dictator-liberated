@@ -24,7 +24,7 @@ body:
       options:
         - Linux Desktop / Wayland / X11
         - Windows / QEMU / WHPX
-        - Local Dictation (Whisper / TinyASR)
+        - Local Dictation (Whisper)
         - Host MCP Client & Presets
         - Telegram Integration
         - VM & Security Policy

@@ -37,7 +37,7 @@ Third-Party Components & Mere Aggregation (QEMU / OVMF / Guest Runtimes)
   VSOCK, HTTP proxy, and RFB/VNC boundaries and does not link GPL-2.0 code into
   any Dictator Liberated Rust or TypeScript binary.
 - Optional runtime components provisioned on demand (Debian cloud images,
-  Hermes Agent, faster-whisper, TinyASR, Silero VAD, Node.js, uv, zstd,
+  Hermes Agent, faster-whisper, Silero VAD, Node.js, uv, zstd,
   FFmpeg, and Microsoft Visual C++ Redistributable on Windows) remain subject
   to their respective upstream licenses and distributor terms.
 

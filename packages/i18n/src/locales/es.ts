@@ -410,7 +410,7 @@ export const ES_CATALOG: LocaleCatalog = {
   'model.accounts.showDisconnected': 'Mostrar proveedores desconectados',
   'model.provider.normahub': 'Norma',
   'model.provider.normahubBadge': 'Descuentos',
-  'model.provider.normahubDesc': 'normahub.cc — Inicia sesión con OAuth o clave API (OpenAI y Claude)',
+  'model.provider.normahubDesc': 'normahub.cc — Inicia sesión con OAuth o clave API (modelos compatibles con OpenAI)',
   'model.provider.normahubOAuthTitle': 'Norma OAuth',
   'model.provider.openrouter': 'OpenRouter (Predeterminado)',
   'model.provider.cloudGroup': 'Anthropic / OpenAI / xAI / Ollama Cloud',

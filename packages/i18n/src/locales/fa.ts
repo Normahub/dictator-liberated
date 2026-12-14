@@ -410,7 +410,7 @@ export const FA_CATALOG: LocaleCatalog = {
   'model.accounts.showDisconnected': 'نمایش ارائه‌دهندگان قطع‌شده',
   'model.provider.normahub': 'Norma',
   'model.provider.normahubBadge': 'تخفیف‌ها',
-  'model.provider.normahubDesc': 'normahub.cc — ورود با OAuth یا کلید API (OpenAI و Claude)',
+  'model.provider.normahubDesc': 'normahub.cc — ورود با OAuth یا کلید API (مدل‌های سازگار با OpenAI)',
   'model.provider.normahubOAuthTitle': 'ورود با Norma',
   'model.provider.openrouter': 'OpenRouter (پیش‌فرض)',
   'model.provider.cloudGroup': 'Anthropic / OpenAI / xAI / Ollama Cloud',

@@ -30,12 +30,13 @@ pnpm dev:mock
 # 2. Rust workspace tests:
 cargo test --workspace
 
-# 3. Desktop frontend tests and production build check:
-pnpm --filter @dictator-liberated/desktop test
+# 3. Desktop frontend typecheck, lint, and production build check:
+pnpm --filter @dictator-liberated/desktop typecheck
+pnpm --filter @dictator-liberated/desktop lint
 pnpm --filter @dictator-liberated/desktop build
 ```
 
-When touching security-sensitive code (`crates/core/src/proxy.rs`, `ssrf.rs`, `mcp_client.rs`, `crates/telegram/*`), add targeted unit or resilience tests in `tests/resilience` or the module's test suite.
+When touching security-sensitive code (`crates/core/src/proxy.rs`, `ssrf.rs`, `mcp_client.rs`, `crates/telegram/*`), add targeted unit tests in the module's `#[cfg(test)]` test suite.
 
 ---
 
@@ -43,4 +44,4 @@ When touching security-sensitive code (`crates/core/src/proxy.rs`, `ssrf.rs`, `m
 
 - Fork the repository and branch from `main` (e.g., `fix/wayland-clipboard-fallback` or `docs/arch-aur-checklist`).
 - Use clear [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `security:`, `test:`, `chore:`).
-- Complete the checklist in [`.github/PULL_REQUEST_TEMPLATE.md`](PULL_REQUEST_TEMPLATE.md) and include local `cargo test` / `vitest` output when changing code.
+- Complete the checklist in [`.github/PULL_REQUEST_TEMPLATE.md`](PULL_REQUEST_TEMPLATE.md) and include local `cargo test` and frontend `typecheck`/`build` output when changing code.

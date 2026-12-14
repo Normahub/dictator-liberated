@@ -25,9 +25,8 @@ Dictator Liberated separates untrusted workspace execution from host secrets usi
 4. **Host MCP Client Hardening:**
    - **Stdio (`2024-11-05`):** strips `31` dangerous loader/proxy environment variables and `17` env prefixes before spawning host child processes.
    - **Streamable HTTP (`2025-06-18`):** enforces `OAuth 2.1 PKCE` (`RFC 7636`) and SSRF host validation.
-5. **Telegram & Telephony Guardrails:**
+5. **Telegram Guardrails:**
    - Hard-blocks Telegram secret chats (`secret_chat_ids`) and Telegram login-code notifications (`777000`), and wraps inbound messages with prompt-injection fencing.
-   - Outbound `Bland AI` telephony blocks `60+` emergency and premium-rate prefixes *(temporarily disabled in release `v1.0.0` pending testing)*.
 
 ---
 
