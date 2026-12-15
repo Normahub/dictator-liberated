@@ -19,6 +19,7 @@ pub enum MtprotoUiAuthStep {
     QrReady,
     AwaitingPhone,
     AwaitingCode,
+    #[serde(rename = "awaiting-2fa", alias = "awaiting2fa")]
     Awaiting2fa,
     Connected,
     FloodWait,
@@ -1564,5 +1565,31 @@ mod tests {
         assert_eq!(gen2, gen1.wrapping_add(1));
 
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn mtproto_ui_auth_step_serializes_exact_frontend_kebab_strings() {
+        let cases = [
+            (MtprotoUiAuthStep::Disconnected, "\"disconnected\""),
+            (MtprotoUiAuthStep::QrReady, "\"qr-ready\""),
+            (MtprotoUiAuthStep::AwaitingPhone, "\"awaiting-phone\""),
+            (MtprotoUiAuthStep::AwaitingCode, "\"awaiting-code\""),
+            (MtprotoUiAuthStep::Awaiting2fa, "\"awaiting-2fa\""),
+            (MtprotoUiAuthStep::Connected, "\"connected\""),
+            (MtprotoUiAuthStep::FloodWait, "\"flood-wait\""),
+            (MtprotoUiAuthStep::Error, "\"error\""),
+        ];
+        for (variant, expected_json) in cases {
+            assert_eq!(
+                serde_json::to_string(&variant).unwrap(),
+                expected_json,
+                "MtprotoUiAuthStep::{variant:?} must serialize to {expected_json}"
+            );
+            let roundtrip: MtprotoUiAuthStep = serde_json::from_str(expected_json).unwrap();
+            assert_eq!(roundtrip, variant);
+        }
+        // Legacy alias without hyphen still deserializes cleanly.
+        let legacy: MtprotoUiAuthStep = serde_json::from_str("\"awaiting2fa\"").unwrap();
+        assert_eq!(legacy, MtprotoUiAuthStep::Awaiting2fa);
     }
 }

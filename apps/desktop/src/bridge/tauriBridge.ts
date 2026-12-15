@@ -178,6 +178,9 @@ const VALID_MTPROTO_AUTH_STEPS: ReadonlySet<MtprotoAuthStep> = new Set([
 function normalizeMtprotoAuthStep(raw: unknown, fallback: MtprotoAuthStep = 'disconnected'): MtprotoAuthStep {
   if (typeof raw !== 'string') return fallback;
   const normalized = raw.trim().toLowerCase().replace(/_/g, '-');
+  if (normalized === 'awaiting2fa') {
+    return 'awaiting-2fa';
+  }
   if (VALID_MTPROTO_AUTH_STEPS.has(normalized as MtprotoAuthStep)) {
     return normalized as MtprotoAuthStep;
   }
