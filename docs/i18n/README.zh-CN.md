@@ -18,6 +18,14 @@
 </p>
 
 <p>
+  <a href="https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/Dictator_1.0.0_x64-setup.exe"><img src="https://img.shields.io/badge/Download-Windows%20(.exe)-18181B?style=flat-square" alt="Download Windows (.exe)"></a>
+  <a href="https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/Dictator_1.0.0_amd64.deb"><img src="https://img.shields.io/badge/Download-Linux%20(.deb)-18181B?style=flat-square" alt="Download Linux (.deb)"></a>
+  <a href="https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/dictator-liberated-desktop-1.0.0-1.fc41.x86_64.rpm"><img src="https://img.shields.io/badge/Download-Linux%20(.rpm)-18181B?style=flat-square" alt="Download Linux (.rpm)"></a>
+  <a href="https://github.com/Normahub/dictator-liberated/discussions/6"><img src="https://img.shields.io/badge/Feedback-Discussions%20%236-27272A?style=flat-square" alt="Discussions #6"></a>
+  <a href="https://t.me/nhubcc"><img src="https://img.shields.io/badge/Telegram-%40nhubcc-27272A?style=flat-square" alt="Telegram (@nhubcc)"></a>
+</p>
+
+<p>
   <a href="#快速安装与验证">安装</a> ·
   <a href="#界面截图">截图</a> ·
   <a href="#核心特性">特性</a> ·
@@ -34,17 +42,26 @@
 </div>
 
 <div align="center">
-  <!-- 上传 docs/assets/dictator-promo-ru-clean.mp4 后，可在此放置 GitHub 原生 <video src="https://github.com/user-attachments/assets/..."></video> -->
-  <img src="../assets/dictator-promo-ru-teaser.gif" alt="Dictator Liberated — 产品演示动图：独立 Debian 虚拟机、AI 对话工作区、实时 VNC、Telegram 桥接与离线 Whisper 语音" width="96%">
+  <img src="../assets/01-home.png" alt="Dictator Liberated — 主面板、虚拟机状态摘要与模型选择（gpt-6.2-sol）" width="96%">
   <br>
-  <sub>Dictator Liberated 产品演示：独立 Debian 虚拟机、AI 对话工作区、实时 VNC 与离线语音 · <a href="../assets/dictator-promo-ru-clean.mp4">观看完整 24秒 1080p 演示视频 (MP4)</a></sub>
+  <sub><strong>主面板与状态摘要</strong> — 独立 Debian 虚拟机、本地/BYOM 模型选择、插件管理与实时桌面预览。</sub>
 </div>
 
 ---
 
 ## 快速安装与验证
 
-从 [GitHub Releases](https://github.com/Normahub/dictator-liberated/releases) 下载预编译安装包（Linux `.deb`、`.rpm`、Arch 以及 Windows `x64` `.exe`/`.msi`），运行前请务必使用 `SHA256SUMS` 校验完整性：
+选择对应系统的预编译安装包（[所有发布包见 GitHub Releases](https://github.com/Normahub/dictator-liberated/releases)，Arch `PKGBUILD` 位于 `scripts/`）：
+
+| 平台 | 安装包格式 | 直接下载 |
+| :--- | :--- | :--- |
+| **Windows 10/11 (`x64`)** | NSIS 安装包（推荐） · MSI | [下载 `Dictator_1.0.0_x64-setup.exe`](https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/Dictator_1.0.0_x64-setup.exe) · [`MSI`](https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/Dictator_1.0.0_x64_en-US.msi) |
+| **Ubuntu / Debian (`x86_64`)** | `.deb` 安装包 | [下载 `Dictator_1.0.0_amd64.deb`](https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/Dictator_1.0.0_amd64.deb) |
+| **Fedora / RHEL (`x86_64`)** | `.rpm` 安装包 | [下载 `.rpm`](https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/dictator-liberated-desktop-1.0.0-1.fc41.x86_64.rpm) |
+| **校验与全部版本** | 校验和 · 历史版本 | [`SHA256SUMS`](https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/SHA256SUMS) · [All Releases](https://github.com/Normahub/dictator-liberated/releases) |
+
+<details>
+<summary>校验安装包哈希值（SHA256SUMS）与命令行安装</summary>
 
 ```bash
 # Linux — 校验安装包哈希值
@@ -59,23 +76,20 @@ sudo apt install ./Dictator_*_amd64.deb
 Get-FileHash .\Dictator_*_x64-setup.exe -Algorithm SHA256
 ```
 
+</details>
+
 ### 首次运行（OOBE）
 
 1. **选择模型来源（BYOM）：** 连接本地模型（`Ollama` / `LM Studio`）、填写自有 API Key（`OpenAI`、`DeepSeek`、`Gemini`、`xAI`、`OpenRouter` 或任意 OpenAI 兼容端点），或通过 **Norma**（`normahub.cc`）一键 OAuth 登录。
 2. **初始化隔离工作区：** 引导向导在检查可用磁盘空间后，将下载并初始化独立 Debian 虚拟机及本地离线 **Whisper** 语音模型。
 3. **按需启用图形桌面：** **XFCE + VNC** 环境严格采用按需下载（opt-in），仅在用户在 **Plugins** 或 **Computer** 页面主动开启后安装。
 
+> [!NOTE]
+> 在 Windows 或 Linux 上试用过 `v1.0.0` 吗？欢迎在 [GitHub Discussions #6](https://github.com/Normahub/dictator-liberated/discussions/6) 提交简短启动反馈（系统版本、虚拟化模式或遇到的问题），或提交 [Issue](https://github.com/Normahub/dictator-liberated/issues) —— 你的反馈将直接用于确定 `v1.0.1` 的修复优先级。
+
 ---
 
 ## 界面截图
-
-<div align="center">
-  <img src="../assets/01-home.png" alt="Dictator Liberated — 主面板、虚拟机状态摘要与模型选择（gpt-6.2-sol）" width="96%">
-  <br>
-  <sub><strong>主面板与状态摘要</strong> — 快捷操作、虚拟机运行状态与当前模型（<code>gpt-6.2-sol</code>）。</sub>
-</div>
-
-<br>
 
 <div align="center">
   <img src="../assets/02-chat.png" alt="Dictator Liberated — AI 对话工作区，展示虚拟机工具执行日志与代码 Diff（gpt-6.2-sol）" width="96%">

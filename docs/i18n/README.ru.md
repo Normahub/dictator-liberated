@@ -18,6 +18,14 @@
 </p>
 
 <p>
+  <a href="https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/Dictator_1.0.0_x64-setup.exe"><img src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-Windows%20(.exe)-18181B?style=flat-square" alt="Скачать Windows (.exe)"></a>
+  <a href="https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/Dictator_1.0.0_amd64.deb"><img src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-Linux%20(.deb)-18181B?style=flat-square" alt="Скачать Linux (.deb)"></a>
+  <a href="https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/dictator-liberated-desktop-1.0.0-1.fc41.x86_64.rpm"><img src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-Linux%20(.rpm)-18181B?style=flat-square" alt="Скачать Linux (.rpm)"></a>
+  <a href="https://github.com/Normahub/dictator-liberated/discussions/6"><img src="https://img.shields.io/badge/%D0%A4%D0%B8%D0%B4%D0%B1%D0%B5%D0%BA-Discussions%20%236-27272A?style=flat-square" alt="Discussions #6"></a>
+  <a href="https://t.me/nhubcc"><img src="https://img.shields.io/badge/Telegram-%40nhubcc-27272A?style=flat-square" alt="Telegram (@nhubcc)"></a>
+</p>
+
+<p>
   <a href="#быстрая-установка-и-проверка">Установка</a> ·
   <a href="#скриншоты">Скриншоты</a> ·
   <a href="#ключевые-возможности">Возможности</a> ·
@@ -44,7 +52,17 @@
 
 ## Быстрая установка и проверка
 
-Скачайте готовую сборку со страницы [GitHub Releases](https://github.com/Normahub/dictator-liberated/releases) (`.deb`, `.rpm`, Arch Linux и Windows `x64` `.exe`/`.msi`) и перед запуском сверьте контрольную сумму из `SHA256SUMS`:
+Выберите готовый установщик под свою ОС ([все сборки в GitHub Releases](https://github.com/Normahub/dictator-liberated/releases), включая `PKGBUILD` для Arch в `scripts/`):
+
+| Платформа | Формат пакета | Прямая ссылка |
+| :--- | :--- | :--- |
+| **Windows 10/11 (`x64`)** | Установщик NSIS (рекомендуется) · MSI | [Скачать `Dictator_1.0.0_x64-setup.exe`](https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/Dictator_1.0.0_x64-setup.exe) · [`MSI`](https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/Dictator_1.0.0_x64_en-US.msi) |
+| **Ubuntu / Debian (`x86_64`)** | Пакет `.deb` | [Скачать `Dictator_1.0.0_amd64.deb`](https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/Dictator_1.0.0_amd64.deb) |
+| **Fedora / RHEL (`x86_64`)** | Пакет `.rpm` | [Скачать `.rpm`](https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/dictator-liberated-desktop-1.0.0-1.fc41.x86_64.rpm) |
+| **Проверка и все сборки** | Контрольные суммы · Архив релизов | [`SHA256SUMS`](https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/SHA256SUMS) · [Все релизы](https://github.com/Normahub/dictator-liberated/releases) |
+
+<details>
+<summary>Проверка контрольных сумм (SHA256SUMS) и установка через терминал</summary>
 
 ```bash
 # Linux — проверка хеша релиза
@@ -59,11 +77,16 @@ sudo apt install ./Dictator_*_amd64.deb
 Get-FileHash .\Dictator_*_x64-setup.exe -Algorithm SHA256
 ```
 
+</details>
+
 ### Первый запуск (OOBE)
 
 1. **Выберите источник моделей (BYOM):** подключите локальную модель (`Ollama` / `LM Studio`), свой API-ключ (`OpenAI`, `DeepSeek`, `Gemini`, `xAI`, `OpenRouter` или любой OpenAI-совместимый URL) либо авторизуйтесь в 1 клик через OAuth **Norma** (`normahub.cc`).
 2. **Разверните изолированную среду:** мастер проверит свободное место на диске, скачает и поднимет выделенную Debian-ВМ и установит локальный **Whisper** для офлайн-диктовки.
 3. **Опциональный рабочий стол ВМ:** графическое окружение **XFCE + VNC** ставится **строго по запросу** — его можно включить вручную в разделе **Плагины VM** или **Компьютер**.
+
+> [!NOTE]
+> Пробовали `v1.0.0` на Windows или Linux? Оставьте короткий отчёт о первом запуске (ОС, режим виртуализации, что сработало или не завелось) в [GitHub Discussions #6](https://github.com/Normahub/dictator-liberated/discussions/6), откройте [Issue](https://github.com/Normahub/dictator-liberated/issues) или следите за обновлениями в [Telegram (`@nhubcc`)](https://t.me/nhubcc) — от этих отчётов напрямую зависит приоритет задач `v1.0.1`.
 
 ---
 

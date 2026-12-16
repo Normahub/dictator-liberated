@@ -18,6 +18,14 @@
 </p>
 
 <p>
+  <a href="https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/Dictator_1.0.0_x64-setup.exe"><img src="https://img.shields.io/badge/Download-Windows%20(.exe)-18181B?style=flat-square" alt="Download Windows (.exe)"></a>
+  <a href="https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/Dictator_1.0.0_amd64.deb"><img src="https://img.shields.io/badge/Download-Linux%20(.deb)-18181B?style=flat-square" alt="Download Linux (.deb)"></a>
+  <a href="https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/dictator-liberated-desktop-1.0.0-1.fc41.x86_64.rpm"><img src="https://img.shields.io/badge/Download-Linux%20(.rpm)-18181B?style=flat-square" alt="Download Linux (.rpm)"></a>
+  <a href="https://github.com/Normahub/dictator-liberated/discussions/6"><img src="https://img.shields.io/badge/Feedback-Discussions%20%236-27272A?style=flat-square" alt="Discussions #6"></a>
+  <a href="https://t.me/nhubcc"><img src="https://img.shields.io/badge/Telegram-%40nhubcc-27272A?style=flat-square" alt="Telegram (@nhubcc)"></a>
+</p>
+
+<p>
   <a href="#クイックインストールと検証">インストール</a> ·
   <a href="#スクリーンショット">スクリーンショット</a> ·
   <a href="#主な機能">機能</a> ·
@@ -34,17 +42,26 @@
 </div>
 
 <div align="center">
-  <!-- docs/assets/dictator-promo-ru-clean.mp4 をアップロード後、ネイティブ GitHub <video src="https://github.com/user-attachments/assets/..."></video> を配置可能 -->
-  <img src="../assets/dictator-promo-ru-teaser.gif" alt="Dictator Liberated — プロモデモ：独立 Debian VM、AI チャット、ライブ VNC、Telegram ブリッジ、オフライン Whisper 音声" width="96%">
+  <img src="../assets/01-home.png" alt="Dictator Liberated — ホームダッシュボード、VM ステータス概要、モデル選択（gpt-6.2-sol）" width="96%">
   <br>
-  <sub>Dictator Liberated プロモ概要：独立 Debian VM、AI チャットワークスペース、ライブ VNC、オフライン音声 · <a href="../assets/dictator-promo-ru-clean.mp4">フル 24秒 1080p プロモ動画を見る (MP4)</a></sub>
+  <sub><strong>ホームダッシュボード＆ステータス概要</strong> — 隔離 Debian VM、ローカル/BYOM モデル選択、プラグイン管理、ライブデスクトッププレビュー。</sub>
 </div>
 
 ---
 
 ## クイックインストールと検証
 
-[GitHub Releases](https://github.com/Normahub/dictator-liberated/releases) からビルド済みパッケージ（Linux `.deb`、`.rpm`、Arch、Windows `x64` `.exe`/`.msi`）をダウンロードし、実行前に必ず `SHA256SUMS` でチェックサムを検証してください：
+ご利用の OS 向けビルド済みパッケージを選択してください（Arch 用 `PKGBUILD` を含む全一覧は [GitHub Releases](https://github.com/Normahub/dictator-liberated/releases) にあります）：
+
+| プラットフォーム | 形式 | 直接ダウンロード |
+| :--- | :--- | :--- |
+| **Windows 10/11 (`x64`)** | NSIS インストーラー（推奨） · MSI | [`Dictator_1.0.0_x64-setup.exe`](https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/Dictator_1.0.0_x64-setup.exe) · [`MSI`](https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/Dictator_1.0.0_x64_en-US.msi) |
+| **Ubuntu / Debian (`x86_64`)** | `.deb` パッケージ | [`Dictator_1.0.0_amd64.deb`](https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/Dictator_1.0.0_amd64.deb) |
+| **Fedora / RHEL (`x86_64`)** | `.rpm` パッケージ | [`.rpm` をダウンロード](https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/dictator-liberated-desktop-1.0.0-1.fc41.x86_64.rpm) |
+| **整合性検証と全一覧** | チェックサム · リリース一覧 | [`SHA256SUMS`](https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/SHA256SUMS) · [All Releases](https://github.com/Normahub/dictator-liberated/releases) |
+
+<details>
+<summary>チェックサム検証（SHA256SUMS）とコマンドラインインストール</summary>
 
 ```bash
 # Linux — リリースパッケージの SHA-256 を検証
@@ -59,23 +76,20 @@ sudo apt install ./Dictator_*_amd64.deb
 Get-FileHash .\Dictator_*_x64-setup.exe -Algorithm SHA256
 ```
 
+</details>
+
 ### 初回起動（OOBE）
 
 1. **モデル接続元を選択（BYOM）：** ローカルモデル（`Ollama` / `LM Studio`）、自身の API キー（`OpenAI`、`DeepSeek`、`Gemini`、`xAI`、`OpenRouter`、または任意の OpenAI 互換 URL）、もしくは **Norma**（`normahub.cc`）経由の 1 クリック OAuth ログインを選択します。
 2. **隔離ワークスペースを構築：** 空きディスク容量を確認した後、専用の Debian VM とローカル音声認識用の **Whisper** をセットアップします。
 3. **オプションのデスクトップ環境：** **XFCE + VNC** アドオンは完全オプトインであり、ユーザーが **Plugins** または **Computer** で有効化したときのみダウンロードされます。
 
+> [!NOTE]
+> Windows または Linux で `v1.0.0` を試しましたか？[GitHub Discussions #6](https://github.com/Normahub/dictator-liberated/discussions/6) で初回起動レポート（OS・仮想化方式・つまずいた点）を共有いただくか、[Issue](https://github.com/Normahub/dictator-liberated/issues) を起票してください。フィードバックは `v1.0.1` の優先度に直接反映されます。
+
 ---
 
 ## スクリーンショット
-
-<div align="center">
-  <img src="../assets/01-home.png" alt="Dictator Liberated — ホームダッシュボード、VM ステータス概要、モデル選択（gpt-6.2-sol）" width="96%">
-  <br>
-  <sub><strong>ホームダッシュボード＆ステータス概要</strong> — クイックアクション、VM の稼働状態、選択中のモデル（<code>gpt-6.2-sol</code>）。</sub>
-</div>
-
-<br>
 
 <div align="center">
   <img src="../assets/02-chat.png" alt="Dictator Liberated — VM 内ツール実行とコード差分を表示する AI チャットワークスペース（gpt-6.2-sol）" width="96%">

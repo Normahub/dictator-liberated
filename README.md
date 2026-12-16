@@ -18,6 +18,14 @@
 </p>
 
 <p>
+  <a href="https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/Dictator_1.0.0_x64-setup.exe"><img src="https://img.shields.io/badge/Download-Windows%20(.exe)-18181B?style=flat-square" alt="Download Windows (.exe)"></a>
+  <a href="https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/Dictator_1.0.0_amd64.deb"><img src="https://img.shields.io/badge/Download-Linux%20(.deb)-18181B?style=flat-square" alt="Download Linux (.deb)"></a>
+  <a href="https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/dictator-liberated-desktop-1.0.0-1.fc41.x86_64.rpm"><img src="https://img.shields.io/badge/Download-Linux%20(.rpm)-18181B?style=flat-square" alt="Download Linux (.rpm)"></a>
+  <a href="https://github.com/Normahub/dictator-liberated/discussions/6"><img src="https://img.shields.io/badge/Feedback-Discussions%20%2F%20Setup%20Reports-27272A?style=flat-square" alt="Discussions / Setup Reports"></a>
+  <a href="https://t.me/nhubcc"><img src="https://img.shields.io/badge/Telegram-%40nhubcc-27272A?style=flat-square" alt="Telegram (@nhubcc)"></a>
+</p>
+
+<p>
   <a href="#quick-install--verify">Install</a> ·
   <a href="#screenshots">Screenshots</a> ·
   <a href="#highlights">Highlights</a> ·
@@ -34,17 +42,26 @@
 </div>
 
 <div align="center">
-  <!-- Optional native GitHub release video (<video src="https://github.com/user-attachments/assets/..."></video>) can be placed here using docs/assets/dictator-promo-ru-clean.mp4 once uploaded -->
-  <img src="docs/assets/dictator-promo-ru-teaser.gif" alt="Dictator Liberated — promo walkthrough: isolated Debian VM, AI chat workspace, live VNC, Telegram bridge, and offline Whisper voice" width="96%">
+  <img src="docs/assets/01-home.png" alt="Dictator Liberated — Home Dashboard, quick actions, VM status summary, and model selector (gpt-6.2-sol)" width="96%">
   <br>
-  <sub>Dictator Liberated promo overview: isolated Debian VM, AI chat workspace, live VNC, and offline voice · <a href="docs/assets/dictator-promo-ru-clean.mp4">Watch full 24s 1080p Promo Video (MP4)</a></sub>
+  <sub><strong>Home Dashboard &amp; VM Status Summary</strong> — isolated Debian VM, local model selector (BYOM), plugins, and live desktop preview.</sub>
 </div>
 
 ---
 
 ## Quick Install &amp; Verify
 
-Download prebuilt packages from [GitHub Releases](https://github.com/Normahub/dictator-liberated/releases) (Linux `.deb`, `.rpm`, Arch, and Windows `x64` `.exe`/`.msi`) and verify `SHA256SUMS` before running:
+Pick the prebuilt installer for your OS ([all packages on GitHub Releases](https://github.com/Normahub/dictator-liberated/releases), including Arch `PKGBUILD` in `scripts/`):
+
+| Platform | Package / Format | Direct Download |
+| :--- | :--- | :--- |
+| **Windows 10/11 (`x64`)** | NSIS Setup (recommended) · MSI | [Download `Dictator_1.0.0_x64-setup.exe`](https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/Dictator_1.0.0_x64-setup.exe) · [`MSI`](https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/Dictator_1.0.0_x64_en-US.msi) |
+| **Ubuntu / Debian (`x86_64`)** | `.deb` package | [Download `Dictator_1.0.0_amd64.deb`](https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/Dictator_1.0.0_amd64.deb) |
+| **Fedora / RHEL (`x86_64`)** | `.rpm` package | [Download `.rpm`](https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/dictator-liberated-desktop-1.0.0-1.fc41.x86_64.rpm) |
+| **Integrity &amp; All Packages** | Checksums · Release archive | [`SHA256SUMS`](https://github.com/Normahub/dictator-liberated/releases/download/v1.0.0/SHA256SUMS) · [All Releases](https://github.com/Normahub/dictator-liberated/releases) |
+
+<details>
+<summary>Verify package checksums (SHA256SUMS) &amp; CLI install</summary>
 
 ```bash
 # Linux — verify release package checksum
@@ -59,23 +76,20 @@ sudo apt install ./Dictator_*_amd64.deb
 Get-FileHash .\Dictator_*_x64-setup.exe -Algorithm SHA256
 ```
 
+</details>
+
 ### First Run (OOBE)
 
 1. **Choose your model source (BYOM):** connect local models (`Ollama` / `LM Studio`), paste your own API key (`OpenAI`, `DeepSeek`, `Gemini`, `xAI`, `OpenRouter`, or any OpenAI-compatible URL), or sign in via 1-click OAuth with **Norma** (`normahub.cc`).
 2. **Provision the isolated workspace:** onboarding downloads and initializes the dedicated Debian VM and installs local **Whisper** for offline dictation (after checking free disk space).
 3. **Optional desktop environment:** the **XFCE + VNC** add-on is strictly opt-in and only downloaded if you enable it under **Plugins** or **Computer**.
 
+> [!NOTE]
+> Tried `v1.0.0` on Windows or Linux? Share a quick 1-line boot report (OS, virtualization mode, any friction) in [GitHub Discussions #6](https://github.com/Normahub/dictator-liberated/discussions/6), open an [Issue](https://github.com/Normahub/dictator-liberated/issues), or follow updates in [Telegram (@nhubcc)](https://t.me/nhubcc) — first-run feedback directly drives `v1.0.1`.
+
 ---
 
 ## Screenshots
-
-<div align="center">
-  <img src="docs/assets/01-home.png" alt="Dictator Liberated — Home Dashboard, quick actions, VM status summary, and model selector (gpt-6.2-sol)" width="96%">
-  <br>
-  <sub><strong>Home Dashboard &amp; VM Status Summary</strong> — quick actions, active model selector (<code>gpt-6.2-sol</code>), and sandbox health.</sub>
-</div>
-
-<br>
 
 <div align="center">
   <img src="docs/assets/02-chat.png" alt="Dictator Liberated — AI Chat Workspace with tool execution, code diff, and model bar (gpt-6.2-sol)" width="96%">
